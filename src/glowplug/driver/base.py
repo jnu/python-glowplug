@@ -128,5 +128,7 @@ class DbDriver(ABC):
         """Get an alembic command proxy."""
         # Use the Alembic config from `alembic.ini` but override the URL for the db
         al_cfg = alembic.config.Config(self.alembic_config)
-        al_cfg.set_main_option("sqlalchemy.url", self.sync_uri)
+        # Alembic stores options with configparser, which treats `%` as an
+        # interpolation character, so URL-encoded characters must be doubled.
+        al_cfg.set_main_option("sqlalchemy.url", self.sync_uri.replace("%", "%%"))
         return AlembicCommandProxy(al_cfg)
