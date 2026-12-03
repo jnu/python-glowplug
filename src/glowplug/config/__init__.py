@@ -93,7 +93,7 @@ class MsSqlSettings(BaseModel):
     """
 
     engine: Literal["mssql"] = "mssql"
-    odbc_driver: MsSqlOdbcDriver = "ODBC Driver 17 for SQL Server"
+    odbc_driver: MsSqlOdbcDriver = "ODBC Driver 18 for SQL Server"
     host: str = "127.0.0.1"
     port: int = 1433
     user: str = "sa"

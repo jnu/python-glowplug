@@ -18,21 +18,21 @@ def odbc_connection_string(uri: str) -> str:
 
 
 class TestMsSqlSettings:
-    def test_defaults_to_driver_17(self):
+    def test_defaults_to_driver_18(self):
         settings = MsSqlSettings(password="pw", database="app")
         assert settings.driver.sync_uri == (
             "mssql+pyodbc://sa:pw@127.0.0.1:1433/app"
-            "?driver=ODBC+Driver+17+for+SQL+Server"
+            "?driver=ODBC+Driver+18+for+SQL+Server"
         )
 
-    def test_accepts_driver_18(self):
+    def test_accepts_driver_17(self):
         settings = MsSqlSettings(
             password="pw",
             database="app",
-            odbc_driver="ODBC Driver 18 for SQL Server",
+            odbc_driver="ODBC Driver 17 for SQL Server",
         )
         conn_str = odbc_connection_string(settings.driver.sync_uri)
-        assert conn_str.startswith("DRIVER={ODBC Driver 18 for SQL Server};")
+        assert conn_str.startswith("DRIVER={ODBC Driver 17 for SQL Server};")
 
     def test_rejects_unknown_driver(self):
         with pytest.raises(ValidationError):
