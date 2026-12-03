@@ -19,3 +19,21 @@ Chooses opinionated drivers with both async + sync support, as well as support f
  - SQLite (`aiosqlite`)
  - Postgres (`asyncpg`)
  - MS Sql (`pyodbc` and `aioodbc`)
+
+### MS SQL configuration
+
+`MsSqlSettings` supports `ODBC Driver 17 for SQL Server` (default) and
+`ODBC Driver 18 for SQL Server`. Extra ODBC connection parameters can be passed
+with `extra_params`; booleans are rendered as `yes`/`no`.
+
+Driver 18 encrypts connections by default, so connecting to a server with a
+self-signed certificate (e.g. a local Docker container) requires trusting it:
+
+```python
+MsSqlSettings(
+    password="...",
+    database="app",
+    odbc_driver="ODBC Driver 18 for SQL Server",
+    extra_params={"TrustServerCertificate": True},
+)
+```
